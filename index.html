@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <title>Магазин</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+</head>
+<body class="flex justify-center bg-gray-100 min-h-screen">
+  <div class="w-[1200px] bg-white shadow-lg rounded-xl p-6">
+
+    <div class="flex justify-between items-center border-b pb-4 mb-6">
+      <h1 class="text-2xl font-bold">Мой магазин</h1>
+      <div class="relative">
+        <button id="cartBtn" class="relative">
+          🛒
+          <span id="cartCount" class="absolute -top-2 -right-2 bg-red-500 text-white text-xs px-2 rounded-full">0</span>
+        </button>
+
+        <div id="cart" class="hidden absolute right-0 mt-2 w-64 bg-white border rounded-lg shadow-lg p-4">
+          <h2 class="font-bold mb-2">Корзина</h2>
+          <ul id="cartItems" class="space-y-2"></ul>
+        </div>
+      </div>
+    </div>
+    <div id="message" class="hidden mb-4 text-green-600 font-medium"></div>
+
+
+    <div class="grid grid-cols-3 gap-6">
+
+      <div class="border rounded-lg p-4 text-center shadow">
+        <img src="./img/post.jpg" alt="Тени" class="mx-auto mb-3 rounded">
+        <h3 class="font-semibold">Тени</h3>
+        <p class="text-gray-600 text-sm">Яркае стойкае Тени</p>
+        <p class="font-bold mt-2">500 $</p>
+        <button class="addBtn mt-3 bg-pink-500 text-white px-4 py-2 rounded hover:bg-pink-600" data-name="Помада" data-price="500">Добавить</button>
+      </div>
+
+      <div class="border rounded-lg p-4 text-center shadow">
+        <img src="./img/зодиак_коллажи_1овен__3__7d838f385dc9143ca7acf60237ff43d1.jpg" alt="Помада" class="mx-auto mb-3 rounded">
+        <h3 class="font-semibold">Помада</h3>
+        <p class="text-gray-600 text-sm">Красивая Помада</p>
+        <p class="font-bold mt-2">750 ₽</p>
+        <button class="addBtn mt-3 bg-pink-500 text-white px-4 py-2 rounded hover:bg-pink-600" data-name="Крем" data-price="750">Добавить</button>
+      </div>
+
+      <div class="border rounded-lg p-4 text-center shadow">
+        <img src="./img/6743249569.jpg" alt="Тени" class="mx-auto mb-3 rounded">
+        <h3 class="font-semibold">Тени</h3>
+        <p class="text-gray-600 text-sm">Набор ярких теней</p>
+        <p class="font-bold mt-2">600 ₽</p>
+        <button class="addBtn mt-3 bg-pink-500 text-white px-4 py-2 rounded hover:bg-pink-600" data-name="Тени" data-price="600">Добавить</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const message = document.getElementById("message");
+    const addButtons = document.querySelectorAll(".addBtn");
+    const cartItems = document.getElementById("cartItems");
+    const cartCount = document.getElementById("cartCount");
+    const cart = document.getElementById("cart");
+    const cartBtn = document.getElementById("cartBtn");
+
+    let count = 0;
+
+    addButtons.forEach(btn => {
+      btn.addEventListener("click", () => {
+        const name = btn.getAttribute("data-name");
+        const price = btn.getAttribute("data-price");
+
+        message.textContent = "Вы добавили в избранное";
+        message.classList.remove("hidden");
+        setTimeout(() => message.classList.add("hidden"), 2000);
+
+        const li = document.createElement("li");
+        li.textContent = `${name}- ${price}`;
+        cartItems.appendChild(li);
+
+        count++;
+        cartCount.textContent = count;
+      });
+    });
+
+
+    cartBtn.addEventListener("click", () => {
+      cart.classList.toggle("hidden");
+    });
+  </script>
+</body>
+</html>
